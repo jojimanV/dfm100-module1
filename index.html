@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DFM100 interactive module</title>
+<meta name="claude:search" content="Interactive narrated training module for the Philips Efficia DFM100 defibrillator. Learners type their work email, play each slide with a synced voice that highlights each point as it is spoken, press Next, and must answer short check questions correctly after each section, then get a completion code for the quiz. Teal and navy e-learning player with a drawn device front panel, like a SCORM course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a2430);--panel:light-dark(#f2f7f8,#0f3240);--ink:light-dark(#0f3b4a,#e8f2f4);--mut:light-dark(#4d6a74,#9fb9c1);
+--teal:#0e7c86;--tealsoft:light-dark(#dff1f2,#12505a);--navy:#0f3b4a;--org:#e8731a;--orgsoft:light-dark(#fdeadb,#5a3214);
+--line:light-dark(#cfe0e3,#24505e);--ok:#14866d;--bad:#c2352b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.it:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+header{background:var(--navy);color:#fff;padding:10px max(16px,3vw);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header b{font:600 17px Outfit,sans-serif}
+header span{color:#9fd3d8;font-size:14px}
+#secs{display:flex;gap:4px;flex:1 1 260px;min-width:200px}
+#secs i{flex:1;height:8px;border-radius:4px;background:#2b5a6a;position:relative}
+#secs i.on{background:#5fc0c8}#secs i.cur{background:var(--org)}
+main{flex:1;display:flex;flex-direction:column;padding:16px max(16px,3vw) 0;max-width:1240px;width:100%;margin:0 auto}
+#stage{flex:1;background:var(--panel);border-radius:14px;padding:clamp(18px,3vw,36px);display:flex;flex-direction:column;gap:18px;border:1px solid var(--line)}
+.sec{color:var(--teal);font-weight:600;font-size:14px}
+:root[data-theme=dark] .sec{color:#5fc0c8}
+#stage h2{font-size:clamp(26px,3.4vw,40px);transition:color .3s}
+#stage h2.now{color:var(--org)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;align-items:start}
+.blk h3{font-size:18px;margin-bottom:8px;color:var(--teal)}
+:root[data-theme=dark] .blk h3{color:#5fc0c8}
+.it{transition:opacity .35s,background .35s,border-color .35s,transform .35s;border-radius:10px;cursor:default}
+.it.up{opacity:.28}
+.it.now{opacity:1;background:var(--orgsoft);border-color:var(--org)!important;box-shadow:inset 4px 0 0 var(--org)}
+.it.click{cursor:pointer}
+ul.list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ul.list li{padding:9px 12px 9px 34px;position:relative;font-size:17px}
+ul.list li::before{content:"";position:absolute;left:14px;top:18px;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+ul.list li small,.card small,.stat small,.panel small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);padding:14px 16px;display:flex;gap:12px}
+.card .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:600 17px Outfit,sans-serif}
+.card b{font:600 18px Outfit,sans-serif;display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.stat{background:var(--bg);border:1px solid var(--line);padding:12px 14px}
+.stat b{display:block;font:700 clamp(24px,2.6vw,32px)/1.1 Outfit,sans-serif;color:var(--teal)}
+:root[data-theme=dark] .stat b{color:#5fc0c8}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.step{background:var(--teal);color:#fff;padding:16px;border:2px solid transparent}
+.step .n{font:700 40px/1 Outfit,sans-serif;opacity:.8}
+.step b{font:600 22px Outfit,sans-serif;display:block;margin:4px 0}
+.step.now{background:var(--org);box-shadow:none}
+.step small{display:block;font-size:15px;color:#e9f6f7}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.chip{padding:12px 14px;border:2px solid transparent;font-weight:500}
+.chip.base{background:var(--tealsoft)}.chip.opt{background:var(--orgsoft)}
+.chip.now{background:var(--bg)}
+.chip em{display:block;font-style:normal;font-size:14px;font-weight:600;color:var(--teal)}
+.chip.opt em{color:var(--org)}
+:root[data-theme=dark] .chip em{color:#7fd3da}
+.note{padding:12px 16px;border-left:4px solid var(--teal);background:var(--bg);font-weight:500}
+.panels{display:grid;gap:12px}
+.panel{background:var(--bg);border:1px solid var(--line);padding:12px 16px}
+.panel b{font:600 18px Outfit,sans-serif}
+.panel small{white-space:pre-line;font-size:16px;color:var(--ink)}
+.tbl{overflow-x:auto}
+table{border-collapse:separate;border-spacing:0 6px;width:100%;font-size:16px}
+th{text-align:left;font-size:14px;color:var(--mut);padding:0 12px;font-weight:600}
+td{padding:9px 12px;background:var(--bg);vertical-align:top}
+tr.it td:first-child{font-weight:600;border-radius:10px 0 0 10px}tr.it td:last-child{border-radius:0 10px 10px 0}
+tr.it.now td{background:var(--orgsoft)}tr.it.now td:first-child{box-shadow:inset 4px 0 0 var(--org)}
+tr.it.now{box-shadow:none;background:none}
+.rfu{display:inline-block;width:16px;text-align:center;margin-right:6px;font-weight:700}
+.rfu.hour{color:var(--teal)}.rfu.xb,.rfu.xs{color:var(--bad)}
+.dev{width:100%;max-width:520px;justify-self:center}
+.dev .hl{opacity:0;transition:opacity .3s}
+.dev .hl.on{opacity:1}
+.cover{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;align-items:center}
+#bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0;position:sticky;bottom:0;background:var(--bg);z-index:2}
+#bar button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 14px;font-weight:600}
+#bar button:disabled{opacity:.4;cursor:not-allowed}
+#nx{background:var(--org)!important;color:#fff;border-color:var(--org)!important;padding:0 22px!important;margin-left:auto}
+#pp{background:var(--teal)!important;color:#fff;border-color:var(--teal)!important;min-width:100px}
+#prog{flex:1 1 140px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;min-width:100px}
+#prog i{display:block;height:100%;width:0;background:var(--teal)}
+#spd{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#spd button{border:0!important;border-radius:0!important;padding:0 10px!important}
+#spd button.on{background:var(--teal)!important;color:#fff}
+#cap{min-height:52px;color:var(--mut);font-size:16px;padding-bottom:6px}
+#cap.off{display:none}
+#hint{font-size:14px;color:var(--mut);width:100%;text-align:right;margin-top:-6px}
+.chk{max-width:760px;margin:0 auto;width:100%;display:grid;gap:14px}
+.chk .qn{color:var(--mut);font-size:14px;font-weight:600}
+.chk h2{font-size:clamp(22px,2.8vw,30px)!important}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:48px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-size:17px}
+.opts button:hover:not(:disabled){border-color:var(--teal)}
+.opts button.bad{border-color:var(--bad);background:light-dark(#fbe4e2,#4a1d1a)}
+.opts button.good{border-color:var(--ok);background:light-dark(#dcf3ec,#12433a)}
+.fb{font-weight:600;min-height:24px}.fb.bad{color:var(--bad)}.fb.good{color:var(--ok)}
+.fb small{display:block;font-weight:400;color:var(--ink);margin-top:4px}
+#em{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);max-width:420px;width:100%}
+#em:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.codebox{background:var(--navy);color:#fff;border-radius:14px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.codebox small{width:100%;color:#9fd3d8;font-size:14px}
+.codebox b{font:700 clamp(30px,5vw,44px)/1 Outfit,sans-serif;letter-spacing:.04em;margin-right:auto}
+.big{font:700 clamp(32px,4.6vw,52px)/1.05 Outfit,sans-serif}
+.cta{min-height:48px;border-radius:10px;border:0;background:var(--org);color:#fff;font-weight:600;padding:0 24px;font-size:17px}
+.cta.sec2{background:var(--teal)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+ol.next{margin:0;padding-left:22px;display:grid;gap:6px;font-size:17px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <b>Philips Efficia DFM100 defibrillator</b><span>Product training, Module 1</span>
+  <div id="secs" aria-label="Section progress"></div>
+</header>
+<main>
+  <section id="stage" aria-live="polite"><p>Loading module…</p></section>
+  <div id="bar">
+    <button id="bk" aria-label="Previous">◀ Back</button>
+    <button id="pp">▶ Play</button>
+    <button id="rp" aria-label="Replay slide">↺ Replay</button>
+    <div id="spd" role="group" aria-label="Voice speed"><button data-r="0.9">0.9x</button><button data-r="1" class="on">1x</button><button data-r="1.15">1.15x</button></div>
+    <button id="cc" aria-pressed="true">Captions on</button>
+    <div id="prog"><i></i></div>
+    <button id="nx">Next ▶</button>
+    <div id="hint"></div>
+  </div>
+  <div id="cap"></div>
+</main>
+<audio id="au" preload="auto"></audio>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="device" viewBox="0 0 420 270">
+  <rect x="8" y="22" width="404" height="240" rx="26" fill="#2f3a40"/>
+  <rect x="8" y="14" width="404" height="236" rx="26" fill="#d9dfe2"/>
+  <rect x="20" y="26" width="380" height="212" rx="18" fill="#c3cbcf"/>
+  <rect x="34" y="40" width="226" height="150" rx="8" fill="#101a1f"/>
+  <polyline points="44,92 70,92 76,80 82,104 88,62 96,118 102,92 140,92 146,80 152,104 158,62 166,118 172,92 210,92 216,80 222,104 228,62 236,118 242,92 252,92" fill="none" stroke="#3fe08a" stroke-width="2.5"/>
+  <text x="44" y="150" fill="#3fe08a" font-family="Inter,sans-serif" font-size="26" font-weight="600">HR 72</text>
+  <text x="150" y="150" fill="#4fc3f7" font-family="Inter,sans-serif" font-size="18">SpO2 98</text>
+  <text x="44" y="178" fill="#ffd54f" font-family="Inter,sans-serif" font-size="14">150 J selected</text>
+  <circle cx="148" cy="218" r="13" fill="#5c676d"/><circle cx="148" cy="218" r="8" fill="#89949a"/>
+  <text x="166" y="223" fill="#3a464c" font-family="Inter,sans-serif" font-size="12">Smart Select</text>
+  <g transform="translate(378 44)"><rect x="-14" y="-12" width="28" height="24" rx="5" fill="#101a1f"/><path d="M-6 -7h12l-12 14h12z" fill="#3fe08a"/></g>
+  <text x="378" y="72" text-anchor="middle" fill="#3a464c" font-family="Inter,sans-serif" font-size="11">RFU</text>
+  <circle cx="316" cy="116" r="42" fill="#5c676d"/><circle cx="316" cy="116" r="32" fill="#89949a"/>
+  <rect x="312" y="86" width="8" height="28" rx="4" fill="#2f3a40"/>
+  <text x="316" y="66" text-anchor="middle" fill="#3a464c" font-family="Inter,sans-serif" font-size="12" font-weight="600">OFF</text>
+  <text x="268" y="121" text-anchor="end" fill="#0e7c86" font-family="Inter,sans-serif" font-size="13" font-weight="700">AED</text>
+  <text x="362" y="100" fill="#3a464c" font-family="Inter,sans-serif" font-size="11">Mon</text>
+  <text x="362" y="120" fill="#3a464c" font-family="Inter,sans-serif" font-size="11">1-200 J</text>
+  <text x="362" y="140" fill="#3a464c" font-family="Inter,sans-serif" font-size="11">Pacer</text>
+  <circle cx="290" cy="206" r="15" fill="#2f7fd6"/><text x="290" y="234" text-anchor="middle" fill="#3a464c" font-family="Inter,sans-serif" font-size="11">Sync</text>
+  <circle cx="330" cy="206" r="15" fill="#f2c230"/><text x="330" y="234" text-anchor="middle" fill="#3a464c" font-family="Inter,sans-serif" font-size="11">Charge</text>
+  <circle cx="370" cy="206" r="15" fill="#e8731a"/><text x="370" y="234" text-anchor="middle" fill="#3a464c" font-family="Inter,sans-serif" font-size="11">Shock</text>
+ </symbol>
+</svg>
+
+<script src="module.js"></script>
+<script>
+{
+const M = window.MODULE, $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const au = $('#au'), stage = $('#stage');
+const KEY = 'dfm100-m1-v1';
+
+// Steps: slides, then a check after the last slide of each section that has checks.
+const steps = [];
+M.slides.forEach((s, i) => {
+  steps.push({t: 'slide', i});
+  const nxt = M.slides[i + 1];
+  if ((!nxt || nxt.sec !== s.sec) && M.checks[s.sec]) steps.push({t: 'check', sec: s.sec});
+});
+steps.push({t: 'done'});
+
+let st = {at: 0, max: 0, heard: {}, rate: 1, cap: true};
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+let cur = -1, cue = -1, far = -1, qi = 0, started = false;
+
+const knobHL = {left: ['k-left'], right: ['k-right'], off: ['k-off'], btns: ['b-sync', 'b-charge', 'b-shock'], charge: ['b-charge'], smart: ['smart']};
+const devSVG = withHL => `<svg class="dev" viewBox="0 0 420 270" role="img" aria-label="Drawing of the device front panel: screen, Therapy knob, Sync, Charge and Shock buttons">
+  <use href="#device"/>${withHL ? `
+  <circle id="k-off" class="hl" cx="316" cy="62" r="17" fill="none" stroke="#e8731a" stroke-width="4"/>
+  <ellipse id="k-left" class="hl" cx="252" cy="116" rx="26" ry="16" fill="none" stroke="#e8731a" stroke-width="4"/>
+  <rect id="k-right" class="hl" x="356" y="86" width="50" height="62" rx="10" fill="none" stroke="#e8731a" stroke-width="4"/>
+  <circle id="b-sync" class="hl" cx="290" cy="206" r="20" fill="none" stroke="#e8731a" stroke-width="4"/>
+  <circle id="b-charge" class="hl" cx="330" cy="206" r="20" fill="none" stroke="#e8731a" stroke-width="4"/>
+  <circle id="b-shock" class="hl" cx="370" cy="206" r="20" fill="none" stroke="#e8731a" stroke-width="4"/>
+  <circle id="smart" class="hl" cx="148" cy="218" r="19" fill="none" stroke="#e8731a" stroke-width="4"/>` : ''}</svg>`;
+
+function blockHTML(b, n) {
+  // n = running cue index (title is cue 0)
+  const it = (x, k) => `data-c="${n + k}" tabindex="-1"`;
+  const head = b.head && b.type !== 'table' ? `<h3>${esc(b.head)}</h3>` : '';
+  const sm = x => x.d ? `<small>${esc(x.d)}</small>` : '';
+  let h = '';
+  switch (b.type) {
+    case 'list': h = `<ul class="list">${b.items.map((x, k) => `<li class="it" ${it(x, k)}>${esc(x.t)}${sm(x)}</li>`).join('')}</ul>`; break;
+    case 'cards': h = `<div class="cards">${b.items.map((x, k) => `<div class="card it" ${it(x, k)}><span class="n">${esc(x.k)}</span><div><b>${esc(x.t)}</b>${sm(x)}</div></div>`).join('')}</div>`; break;
+    case 'stats': h = `<div class="stats">${b.items.map((x, k) => `<div class="stat it" ${it(x, k)}><b>${esc(x.k)}</b>${esc(x.t)}${sm(x)}</div>`).join('')}</div>`; break;
+    case 'steps': h = `<div class="steps">${b.items.map((x, k) => `<div class="step it" ${it(x, k)}><div class="n">${esc(x.k)}</div><b>${esc(x.t)}</b>${sm(x)}</div>`).join('')}</div>`; break;
+    case 'chips': h = `<div class="chips">${b.items.map((x, k) => `<div class="chip ${esc(x.c)} it" ${it(x, k)}>${esc(x.t)}${x.tag ? `<em>${esc(x.tag)}</em>` : ''}</div>`).join('')}</div>`; break;
+    case 'note': h = b.items.map((x, k) => `<div class="note it" ${it(x, k)}>${esc(x.t)}</div>`).join(''); break;
+    case 'panels': h = `<div class="panels">${b.items.map((x, k) => `<div class="panel it" ${it(x, k)}><b>${esc(x.t)}</b>${sm(x)}</div>`).join('')}</div>`; break;
+    case 'table': h = `<div class="tbl"><table><thead><tr>${b.head.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${b.items.map((x, k) => `<tr class="it" ${it(x, k)}>${x.cells.map((c, j) => `<td>${j === 0 && x.ic ? `<span class="rfu ${esc(x.ic)}">${x.ic === 'hour' ? '⧗' : '✕'}</span>` : ''}${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; break;
+  }
+  return `<div class="blk">${head}${h}</div>`;
+}
+
+function slideHTML(s) {
+  let n = 1;
+  const parts = s.blocks.map(b => { const h = blockHTML(b, n); n += b.items.length; return {b, h}; });
+  let body;
+  if (s.layout === 'cover') body = `<div class="cover"><div style="display:grid;gap:14px">${parts.map(p => p.h).join('')}</div>${devSVG(false)}</div>`;
+  else if (s.layout === 'knob') body = `${parts[0].h}<div class="cols">${devSVG(true)}${parts[1].h}</div>`;
+  else {
+    // pair up adjacent short blocks side by side; notes and tables full width
+    const out = []; let row = [];
+    const flush = () => { if (row.length) out.push(row.length > 1 ? `<div class="cols">${row.join('')}</div>` : row[0]); row = []; };
+    parts.forEach(p => {
+      if (['note', 'table', 'cards', 'steps', 'chips'].includes(p.b.type)) { flush(); out.push(p.h); }
+      else { row.push(p.h); if (row.length === 2) flush(); }
+    });
+    flush(); body = out.join('');
+  }
+  return `<div class="sec">${esc(M.sections[s.sec])} · Slide ${M.slides.indexOf(s) + 1} of ${M.slides.length}</div>
+    <h2 class="it" data-c="0" tabindex="-1">${esc(s.title)}</h2>${body}`;
+}
+
+function drawSecs() {
+  const step = steps[cur] || {};
+  const curSec = step.t === 'slide' ? M.slides[step.i].sec : step.t === 'check' ? step.sec : M.sections.length;
+  $('#secs').innerHTML = M.sections.map((n, i) => `<i title="${esc(n)}" class="${i < curSec ? 'on' : i === curSec ? 'cur' : ''}"></i>`).join('');
+}
+
+function setCue(c) {
+  if (c === cue) return;
+  cue = c; if (c > far) far = c;
+  const s = M.slides[steps[cur].i];
+  stage.querySelectorAll('.it').forEach(el => {
+    const k = +el.dataset.c;
+    el.classList.toggle('now', k === c);
+    el.classList.toggle('up', k > far && !st.heard[steps[cur].i]);
+    el.classList.toggle('click', k <= far || !!st.heard[steps[cur].i]);
+  });
+  // device highlights
+  const items = s.blocks.flatMap(b => b.items);
+  const hl = c > 0 ? items[c - 1]?.hl : null;
+  stage.querySelectorAll('.dev .hl').forEach(el => el.classList.toggle('on', !!hl && knobHL[hl].includes(el.id)));
+  $('#cap').textContent = c >= 0 ? s.captions[c] : '';
+  const el = stage.querySelector(`.it[data-c="${c}"]`);
+  if (el && c > 0) el.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+
+function lockNext() {
+  const step = steps[cur];
+  let ok = true, msg = '';
+  if (step.t === 'slide' && !st.heard[step.i]) { ok = false; msg = 'Next unlocks when the narration ends.'; }
+  if (step.t === 'check') { ok = !!(st.passed || {})[step.sec]; msg = ok ? '' : 'Answer every question correctly to continue.'; }
+  if (step.t === 'done') ok = false;
+  $('#nx').disabled = !ok;
+  $('#hint').textContent = msg;
+  $('#bk').disabled = cur === 0;
+}
+
+function showPlayer(on) {
+  ['#pp', '#rp', '#spd', '#cc', '#prog'].forEach(s => $(s).style.display = on ? '' : 'none');
+  $('#cap').style.display = on ? '' : 'none';
+}
+
+function go(i, play) {
+  au.pause();
+  cur = Math.max(0, Math.min(steps.length - 1, i));
+  st.at = cur; st.max = Math.max(st.max, cur); save();
+  cue = -1; far = -1;
+  const step = steps[cur];
+  drawSecs();
+  if (step.t === 'slide') {
+    const s = M.slides[step.i];
+    stage.innerHTML = slideHTML(s);
+    showPlayer(true);
+    const my = cur;
+    loadAudio(step.i).then(u => { if (cur !== my) return; au.src = u; au.playbackRate = st.rate; if (play) playAudio(); });
+    const nx = steps[cur + 1]; if (nx && nx.t === 'slide') loadAudio(nx.i);
+    if (st.heard[step.i]) far = 999;
+    setCue(-1);
+    stage.querySelectorAll('.it').forEach(el => el.classList.toggle('up', !st.heard[step.i]));
+    $('#prog i').style.width = '0';
+  } else if (step.t === 'check') { showPlayer(false); qi = 0; drawCheck(step.sec); }
+  else { showPlayer(false); drawDone(); }
+  lockNext();
+  stage.scrollTop = 0; window.scrollTo(0, 0);
+}
+
+const blobs = {};
+function loadAudio(i) {
+  // fetch as blob so seeking works on any host
+  return blobs[i] ||= fetch(M.slides[i].audio).then(r => { if (!r.ok) throw 0; return r.blob(); })
+    .then(b => URL.createObjectURL(b)).catch(() => { delete blobs[i]; return M.slides[i].audio; });
+}
+function playAudio() {
+  au.playbackRate = st.rate;
+  const p = au.play();
+  if (p && p.catch) p.catch(() => { $('#pp').textContent = '▶ Play'; });
+}
+
+function drawCheck(sec) {
+  const qs = M.checks[sec], q = qs[qi];
+  stage.innerHTML = `<div class="chk">
+    <div class="sec">Check: ${esc(M.sections[sec])}</div>
+    <div class="qn">Question ${qi + 1} of ${qs.length}</div>
+    <h2>${esc(q.q)}</h2>
+    <div class="opts">${q.o.map((o, k) => `<button data-k="${k}">${esc(o)}</button>`).join('')}</div>
+    <div class="fb" id="fb"></div>
+    <div class="row" id="qnav"></div></div>`;
+  stage.querySelectorAll('.opts button').forEach(b => b.onclick = () => answer(sec, +b.dataset.k, b));
+}
+
+function answer(sec, k, btn) {
+  const qs = M.checks[sec], q = qs[qi], fb = $('#fb');
+  if (k === q.a) {
+    btn.classList.add('good');
+    stage.querySelectorAll('.opts button').forEach(b => b.disabled = true);
+    fb.className = 'fb good';
+    fb.innerHTML = `Correct.<small>${esc(q.why)}</small>`;
+    const last = qi === qs.length - 1;
+    if (last) { st.passed = st.passed || {}; st.passed[sec] = true; save(); lockNext(); }
+    $('#qnav').innerHTML = `<button class="cta" id="qgo">${last ? 'Continue to next section ▶' : 'Next question ▶'}</button>`;
+    $('#qgo').onclick = () => last ? go(cur + 1, true) : (qi++, drawCheck(sec));
+    $('#qgo').focus();
+  } else {
+    btn.classList.add('bad'); btn.disabled = true;
+    fb.className = 'fb bad';
+    fb.innerHTML = `Not quite. Try again.<small>Tip: press Back to listen to the slides of this section again.</small>`;
+  }
+}
+
+// Completion code: same maths as the Excel check formula.
+// n = MOD(SUM(CODE(char_i) * (7*i + 13)) * 7919 + 4931, 36^5), code = "M1-" & BASE(n, 36, 5)
+function compCode(email) {
+  const e = String(email || '').trim().toLowerCase();
+  let sum = 0;
+  for (let i = 0; i < e.length; i++) sum += e.charCodeAt(i) * (7 * (i + 1) + 13);
+  const n = (sum * 7919 + 4931) % 60466176;
+  return 'M1-' + n.toString(36).toUpperCase().padStart(5, '0');
+}
+const okEmail = v => /^[^\s@]+@umedichealthcare\.com$/i.test(String(v || '').trim());
+
+function drawDone() {
+  const d = new Date();
+  const allOk = Object.keys(M.checks).every(k => (st.passed || {})[k]);
+  if (!allOk || !okEmail(st.email)) {
+    stage.innerHTML = `<div class="chk"><div class="big">Not finished yet</div><p>Finish every section and its check questions to get your completion code.</p></div>`;
+    return;
+  }
+  const code = compCode(st.email);
+  stage.innerHTML = `<div class="chk">
+    <div class="sec">Module 1 complete</div>
+    <div class="big">Well done. You finished Module 1.</div>
+    <p>Completed on ${esc(d.toLocaleDateString(undefined, {day: 'numeric', month: 'long', year: 'numeric'}))} by <b>${esc(st.email.trim().toLowerCase())}</b>.</p>
+    <div class="codebox"><small>Your completion code</small><b id="code">${esc(code)}</b>
+      <button class="cta sec2" id="cp">Copy code</button></div>
+    <p style="margin:0">Enter this code in the Microsoft Forms quiz. Sign in to Forms with the <b>same email</b>, or the code will not match.</p>
+    <h3>Next steps</h3>
+    <ol class="next"><li>Take the practice quiz (Microsoft Forms). Unlimited tries.</li><li>Review the cheat sheet.</li><li>Take the Philips final assessment: 20 questions, 18 correct (90%) to pass.</li></ol>
+    <div class="row"><button class="cta sec2" id="again">Restart module</button></div></div>`;
+  $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(code); $('#cp').textContent = 'Copied'; } catch (e) { $('#cp').textContent = 'Copy not allowed, write it down'; } };
+  $('#again').onclick = () => { st = {at: 0, max: 0, heard: {}, rate: st.rate, cap: st.cap, email: st.email}; save(); go(0, true); };
+}
+
+function drawStart() {
+  showPlayer(false);
+  cur = 0; drawSecs();
+  const s = M.slides[0];
+  const resume = st.max > 0 && st.at > 0;
+  stage.innerHTML = `<div class="cover"><div style="display:grid;gap:16px">
+    <div class="sec">Philips product training</div>
+    <div class="big">${esc(s.title)}</div>
+    <p style="font-size:18px;margin:0">Module 1. About 20 minutes with voice narration. Each point lights up as it is spoken. After each section, answer short check questions to continue.</p>
+    <p style="margin:0;color:var(--mut)">Turn on your sound or use earphones.</p>
+    <label for="em" style="font-weight:600">Your company email, ending in @umedichealthcare.com (the same one you use for Microsoft Forms)</label>
+    <input id="em" type="email" autocomplete="email" placeholder="name@umedichealthcare.com" value="${esc(st.email || '')}">
+    <div id="emerr" class="fb bad" style="min-height:0"></div>
+    <div class="row"><button class="cta" id="go">${resume ? 'Continue where you left off ▶' : 'Start module ▶'}</button>${resume ? '<button class="cta sec2" id="fresh">Start from the beginning</button>' : ''}</div>
+  </div>${devSVG(false)}</div>`;
+  $('#nx').disabled = true; $('#bk').disabled = true; $('#hint').textContent = '';
+  const begin = at => {
+    const v = $('#em').value.trim().toLowerCase();
+    if (!okEmail(v)) { $('#emerr').textContent = v ? 'Use your company email ending in @umedichealthcare.com. Personal emails are not accepted.' : 'Please type your company email first.'; $('#em').focus(); return; }
+    st.email = v; save(); started = true; go(at, true);
+  };
+  $('#em').oninput = () => { st.email = $('#em').value.trim().toLowerCase(); save(); $('#emerr').textContent = ''; };
+  $('#go').onclick = () => begin(resume ? st.at : 0);
+  if (resume) $('#fresh').onclick = () => begin(0);
+}
+
+// audio events
+au.addEventListener('play', () => $('#pp').textContent = '❚❚ Pause');
+au.addEventListener('pause', () => $('#pp').textContent = '▶ Play');
+au.addEventListener('timeupdate', () => {
+  const s = M.slides[steps[cur]?.i]; if (!s || steps[cur].t !== 'slide') return;
+  let c = 0; for (let k = 0; k < s.cues.length; k++) if (au.currentTime + 0.05 >= s.cues[k]) c = k;
+  setCue(c);
+  $('#prog i').style.width = (100 * au.currentTime / (au.duration || s.dur)) + '%';
+});
+au.addEventListener('ended', () => {
+  const step = steps[cur]; if (step.t !== 'slide') return;
+  st.heard[step.i] = true; save();
+  $('#prog i').style.width = '100%';
+  setCue(-1); far = 999;
+  stage.querySelectorAll('.it').forEach(el => { el.classList.remove('up', 'now'); el.classList.add('click'); });
+  $('#cap').textContent = '';
+  lockNext();
+  if (!$('#nx').disabled) $('#nx').focus({preventScroll: true});
+});
+
+// controls
+$('#pp').onclick = () => au.paused ? playAudio() : au.pause();
+$('#rp').onclick = () => { au.currentTime = 0; playAudio(); };
+$('#nx').onclick = () => go(cur + 1, true);
+$('#bk').onclick = () => go(cur - 1, true);
+$('#spd').querySelectorAll('button').forEach(b => b.onclick = () => {
+  st.rate = +b.dataset.r; au.playbackRate = st.rate; save();
+  $('#spd').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+});
+$('#spd').querySelectorAll('button').forEach(x => x.classList.toggle('on', +x.dataset.r === st.rate));
+const capSet = () => { $('#cap').classList.toggle('off', !st.cap); $('#cc').textContent = st.cap ? 'Captions on' : 'Captions off'; $('#cc').setAttribute('aria-pressed', st.cap); };
+$('#cc').onclick = () => { st.cap = !st.cap; save(); capSet(); };
+capSet();
+// click a point already heard to replay from there
+stage.addEventListener('click', e => {
+  const el = e.target.closest('.it.click'); if (!el || steps[cur]?.t !== 'slide') return;
+  const s = M.slides[steps[cur].i]; au.currentTime = s.cues[+el.dataset.c] || 0; playAudio();
+});
+document.addEventListener('keydown', e => {
+  if (!started || e.target.closest('button') && e.key === ' ') return;
+  if (e.key === ' ' && steps[cur]?.t === 'slide') { e.preventDefault(); $('#pp').click(); }
+  if (e.key === 'ArrowRight' && !$('#nx').disabled) $('#nx').click();
+  if (e.key === 'ArrowLeft' && !$('#bk').disabled) $('#bk').click();
+});
+
+drawStart();
+}
+</script>
+</body>
+</html>
