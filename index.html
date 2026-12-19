@@ -371,9 +371,8 @@ function drawDone() {
     <p>Completed on ${esc(d.toLocaleDateString(undefined, {day: 'numeric', month: 'long', year: 'numeric'}))} by <b>${esc(st.email.trim().toLowerCase())}</b>.</p>
     <div class="codebox"><small>Your completion code</small><b id="code">${esc(code)}</b>
       <button class="cta sec2" id="cp">Copy code</button></div>
-    <p style="margin:0">Enter this code in the Microsoft Forms quiz. Sign in to Forms with the <b>same email</b>, or the code will not match.</p>
     <h3>Next steps</h3>
-    <ol class="next"><li>Take the practice quiz (Microsoft Forms). Unlimited tries.</li><li>Review the cheat sheet.</li><li>Take the Philips final assessment: 20 questions, 18 correct (90%) to pass.</li></ol>
+    <ol class="next"><li>Copy your code above.</li><li>Go back to the DFM100 SharePoint page and open <b>Final Assessment (Version A)</b>. Sign in with the <b>same email</b> and enter your code there.</li><li>Pass mark: 18 of 20 correct (90%). Below 18? Take the <b>Retake (Version B)</b>.</li></ol>
     <div class="row"><button class="cta sec2" id="again">Restart module</button></div></div>`;
   $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(code); $('#cp').textContent = 'Copied'; } catch (e) { $('#cp').textContent = 'Copy not allowed, write it down'; } };
   $('#again').onclick = () => { st = {at: 0, max: 0, heard: {}, rate: st.rate, cap: st.cap, email: st.email}; save(); go(0, true); };

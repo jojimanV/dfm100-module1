@@ -40,11 +40,11 @@ window.MODULE = {
    ],
    "cues": [
     0.6,
-    7.94,
-    13.95,
-    23.48
+    7.92,
+    13.97,
+    23.06
    ],
-   "dur": 38.06,
+   "dur": 37.8,
    "audio": "audio/s01.mp3"
   },
   {
@@ -100,13 +100,13 @@ window.MODULE = {
    ],
    "cues": [
     0.6,
-    4.74,
-    11.62,
-    22.52,
-    31.52,
-    41.52
+    4.78,
+    11.39,
+    22.05,
+    30.8,
+    40.95
    ],
-   "dur": 48.85,
+   "dur": 48.33,
    "audio": "audio/s02.mp3"
   },
   {
@@ -178,17 +178,17 @@ window.MODULE = {
    ],
    "cues": [
     0.6,
-    6.16,
-    15.6,
-    24.91,
-    31.18,
-    37.35,
-    41.98,
-    47.7,
-    53.2,
-    58.62
+    6.06,
+    15.2,
+    24.23,
+    30.48,
+    36.64,
+    41.48,
+    46.82,
+    51.96,
+    57.41
    ],
-   "dur": 69.62,
+   "dur": 68.22,
    "audio": "audio/s03.mp3"
   },
   {
@@ -272,17 +272,17 @@ window.MODULE = {
    ],
    "cues": [
     0.6,
-    4.01,
-    17.36,
-    22.56,
-    26.62,
-    31.72,
-    35.44,
-    39.36,
-    43.22,
-    51.68
+    4.39,
+    17.96,
+    23.46,
+    27.48,
+    32.21,
+    35.88,
+    39.68,
+    43.47,
+    51.66
    ],
-   "dur": 65.94,
+   "dur": 65.5,
    "audio": "audio/s04.mp3"
   },
   {
@@ -360,14 +360,14 @@ window.MODULE = {
    ],
    "cues": [
     0.6,
-    9.55,
-    20.37,
-    35.1,
-    42.77,
-    53.59,
-    60.71
+    9.78,
+    20.64,
+    35.42,
+    43.13,
+    54.32,
+    61.59
    ],
-   "dur": 73.71,
+   "dur": 74.37,
    "audio": "audio/s05.mp3"
   },
   {
@@ -456,18 +456,18 @@ window.MODULE = {
    ],
    "cues": [
     0.6,
-    6.51,
-    14.02,
-    21.09,
-    27.03,
-    31.44,
-    38.03,
-    44.73,
-    50.02,
-    59.77,
-    67.67
+    6.42,
+    13.84,
+    20.8,
+    26.29,
+    30.52,
+    36.89,
+    43.67,
+    49.26,
+    59.89,
+    68.3
    ],
-   "dur": 75.43,
+   "dur": 75.96,
    "audio": "audio/s06.mp3"
   },
   {
@@ -535,15 +535,15 @@ window.MODULE = {
    ],
    "cues": [
     0.6,
-    6.08,
-    25.97,
-    35.27,
-    44.47,
-    52.24,
-    59.55,
-    64.44
+    5.52,
+    25.54,
+    35.02,
+    44.77,
+    52.5,
+    59.6,
+    64.26
    ],
-   "dur": 73.48,
+   "dur": 72.97,
    "audio": "audio/s07.mp3"
   },
   {
@@ -603,15 +603,15 @@ window.MODULE = {
    ],
    "cues": [
     0.6,
-    7.15,
-    13.12,
-    19.94,
-    29.12,
-    36.51,
-    52.18,
-    63.15
+    6.83,
+    12.43,
+    19.49,
+    28.89,
+    36.34,
+    52.48,
+    63.16
    ],
-   "dur": 74.82,
+   "dur": 74.75,
    "audio": "audio/s08.mp3"
   },
   {
@@ -686,18 +686,18 @@ window.MODULE = {
    ],
    "cues": [
     0.6,
-    5.18,
-    13.25,
-    17.51,
-    20.86,
-    29.17,
-    34.57,
-    42.79,
-    53.6,
-    63.63,
-    72.85
+    4.91,
+    13.14,
+    17.58,
+    20.65,
+    28.77,
+    34.06,
+    42.38,
+    53.38,
+    63.58,
+    72.4
    ],
-   "dur": 78.19,
+   "dur": 77.82,
    "audio": "audio/s09.mp3"
   },
   {
@@ -797,17 +797,17 @@ window.MODULE = {
    ],
    "cues": [
     0.6,
-    6.25,
-    13.96,
-    21.7,
-    29.44,
-    38.87,
-    44.95,
-    53.88,
-    62.13,
-    69.42
+    6.53,
+    13.89,
+    21.33,
+    29.06,
+    38.35,
+    44.34,
+    53.33,
+    61.35,
+    68.67
    ],
-   "dur": 74.5,
+   "dur": 73.56,
    "audio": "audio/s10.mp3"
   },
   {
@@ -892,18 +892,18 @@ window.MODULE = {
    ],
    "cues": [
     0.6,
-    3.73,
-    16.87,
-    25.42,
-    34.42,
-    41.48,
-    50.09,
-    61.34,
-    66.0,
-    74.65,
-    82.0
+    3.9,
+    16.77,
+    26.21,
+    34.98,
+    42.02,
+    50.62,
+    62.03,
+    66.48,
+    74.83,
+    82.14
    ],
-   "dur": 87.2,
+   "dur": 87.41,
    "audio": "audio/s11.mp3"
   },
   {
@@ -981,14 +981,14 @@ window.MODULE = {
    ],
    "cues": [
     0.6,
-    7.44,
-    21.47,
-    46.64,
-    55.66,
-    66.86,
-    78.83
+    7.22,
+    21.3,
+    46.41,
+    55.88,
+    66.67,
+    78.37
    ],
-   "dur": 92.03,
+   "dur": 91.27,
    "audio": "audio/s12.mp3"
   },
   {
@@ -1048,14 +1048,14 @@ window.MODULE = {
    ],
    "cues": [
     0.6,
-    10.55,
-    24.84,
-    40.96,
-    48.59,
-    59.95,
-    69.67
+    10.38,
+    24.75,
+    41.17,
+    48.61,
+    60.05,
+    69.71
    ],
-   "dur": 81.75,
+   "dur": 81.32,
    "audio": "audio/s13.mp3"
   },
   {
@@ -1101,8 +1101,8 @@ window.MODULE = {
      "type": "note",
      "items": [
       {
-       "t": "Next: take the practice quiz, review the cheat sheet, then the final assessment (90% to pass).",
-       "say": "Next, take the practice quiz. You can take it as many times as you like. Review the cheat sheet. Then take the final assessment, which needs ninety percent to pass. Thank you."
+       "t": "Next: copy your completion code, then take the final assessment on the SharePoint page. 18 of 20 (90%) to pass. Below 18: take the retake (Version B).",
+       "say": "Next, copy your completion code at the end of this module. Then go back to the SharePoint page and take the final assessment. You need eighteen out of twenty, that is ninety percent, to pass. If you score below eighteen, take the retake, version B. Thank you."
       }
      ]
     }
@@ -1115,19 +1115,19 @@ window.MODULE = {
     "A blinking hourglass on the R F U indicator means ready.",
     "A new battery gives one hundred full energy shocks.",
     "Every order starts at eight six six, one nine nine, plus one use model, options, and one E C G set.",
-    "Next, take the practice quiz. You can take it as many times as you like. Review the cheat sheet. Then take the final assessment, which needs ninety percent to pass. Thank you."
+    "Next, copy your completion code at the end of this module. Then go back to the SharePoint page and take the final assessment. You need eighteen out of twenty, that is ninety percent, to pass. If you score below eighteen, take the retake, version B. Thank you."
    ],
    "cues": [
     0.6,
-    2.92,
-    7.95,
-    13.39,
-    19.71,
-    24.68,
-    29.31,
-    37.11
+    2.86,
+    7.89,
+    13.22,
+    19.54,
+    24.3,
+    28.64,
+    36.54
    ],
-   "dur": 50.06,
+   "dur": 54.29,
    "audio": "audio/s14.mp3"
   }
  ],
