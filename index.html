@@ -346,6 +346,9 @@ function answer(sec, k, btn) {
   }
 }
 
+// Final assessment Version A (Microsoft Forms). Only shown here, after the module is complete.
+const FINAL_A_URL = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=YC-UtKJGXUqygIdrMyIvEg6P84aBTqNOsxEae7NpMvdUM1Q0Nkk2WTc1RUNKMlRMTExXUUk0SzJRVy4u';
+
 // Completion code: same maths as the Excel check formula.
 // n = MOD(SUM(CODE(char_i) * (7*i + 13)) * 7919 + 4931, 36^5), code = "M1-" & BASE(n, 36, 5)
 function compCode(email) {
@@ -371,9 +374,10 @@ function drawDone() {
     <p>Completed on ${esc(d.toLocaleDateString(undefined, {day: 'numeric', month: 'long', year: 'numeric'}))} by <b>${esc(st.email.trim().toLowerCase())}</b>.</p>
     <div class="codebox"><small>Your completion code</small><b id="code">${esc(code)}</b>
       <button class="cta sec2" id="cp">Copy code</button></div>
-    <h3>Next steps</h3>
-    <ol class="next"><li>Copy your code above.</li><li>Go back to the DFM100 SharePoint page and open <b>Final Assessment (Version A)</b>. Sign in with the <b>same email</b> and enter your code there.</li><li>Pass mark: 18 of 20 correct (90%). Below 18? Take the <b>Retake (Version B)</b>.</li></ol>
-    <div class="row"><button class="cta sec2" id="again">Restart module</button></div></div>`;
+    <h3>Next: final assessment</h3>
+    <ol class="next"><li>Copy your code above.</li><li>Press <b>Start final assessment (Version A)</b>. Sign in with the <b>same email</b> and paste your code in the first question.</li><li>Pass mark: 18 of 20 correct (90%). Below 18? The thank-you screen gives you the <b>Retake (Version B)</b> link.</li></ol>
+    ${FINAL_A_URL ? `<div class="row"><a class="cta" id="fa" href="${esc(FINAL_A_URL)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Start final assessment (Version A) ▶</a></div>` : ''}
+    <div class="row" style="margin-top:8px"><button class="cta sec2" id="again">Restart module</button></div></div>`;
   $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(code); $('#cp').textContent = 'Copied'; } catch (e) { $('#cp').textContent = 'Copy not allowed, write it down'; } };
   $('#again').onclick = () => { st = {at: 0, max: 0, heard: {}, rate: st.rate, cap: st.cap, email: st.email}; save(); go(0, true); };
 }

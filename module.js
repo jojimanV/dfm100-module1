@@ -1101,8 +1101,8 @@ window.MODULE = {
      "type": "note",
      "items": [
       {
-       "t": "Next: copy your completion code, then take the final assessment on the SharePoint page. 18 of 20 (90%) to pass. Below 18: take the retake (Version B).",
-       "say": "Next, copy your completion code at the end of this module. Then go back to the SharePoint page and take the final assessment. You need eighteen out of twenty, that is ninety percent, to pass. If you score below eighteen, take the retake, version B. Thank you."
+       "t": "Next: copy your completion code, then press Start final assessment on the last screen. 18 of 20 (90%) to pass. Below 18: take the retake (Version B).",
+       "say": "Next, copy your completion code on the last screen. Then press Start final assessment, on that same screen. You need eighteen out of twenty, that is ninety percent, to pass. If you score below eighteen, take the retake, version B. Thank you."
       }
      ]
     }
@@ -1115,19 +1115,19 @@ window.MODULE = {
     "A blinking hourglass on the R F U indicator means ready.",
     "A new battery gives one hundred full energy shocks.",
     "Every order starts at eight six six, one nine nine, plus one use model, options, and one E C G set.",
-    "Next, copy your completion code at the end of this module. Then go back to the SharePoint page and take the final assessment. You need eighteen out of twenty, that is ninety percent, to pass. If you score below eighteen, take the retake, version B. Thank you."
+    "Next, copy your completion code on the last screen. Then press Start final assessment, on that same screen. You need eighteen out of twenty, that is ninety percent, to pass. If you score below eighteen, take the retake, version B. Thank you."
    ],
    "cues": [
     0.6,
     2.86,
-    7.89,
-    13.22,
-    19.54,
-    24.3,
-    28.64,
-    36.54
+    7.44,
+    12.86,
+    19.28,
+    24.26,
+    28.96,
+    36.88
    ],
-   "dur": 54.29,
+   "dur": 54.18,
    "audio": "audio/s14.mp3"
   }
  ],
