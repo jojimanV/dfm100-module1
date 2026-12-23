@@ -372,102 +372,158 @@ window.MODULE = {
   },
   {
    "sec": 1,
-   "title": "Four clinical modes, one Therapy knob",
-   "layout": "knob",
+   "title": "Explore the front panel",
+   "layout": "explore",
    "blocks": [
     {
-     "type": "cards",
+     "type": "hotspots",
      "items": [
       {
-       "k": "1",
-       "t": "Monitor",
-       "d": "ECG, NBP, SpO2, EtCO2, trends",
-       "say": "One. Monitor: E C G, blood pressure, S P O 2, C O 2, and trends."
+       "t": "Therapy knob",
+       "x": 68.5,
+       "y": 51.4,
+       "d": "Turns the device on and picks the mode. Turn LEFT for AED. Turn RIGHT for Monitor, Manual defibrillation energies (1-200 J) or Pacer. AED and Pacer positions appear only if those options are ordered. At OFF: 10-second countdown before power-off.",
+       "say": "The Therapy knob turns the device on and picks the mode. Turn left for A E D. Turn right for Monitor, the Manual defibrillation energies from one to two hundred joules, or Pacer. The A E D and Pacer positions only appear if those options are ordered. At Off, the screen counts down ten seconds before the device turns off.",
+       "audio": "audio/s06_h00.mp3"
       },
       {
-       "k": "2",
-       "t": "AED",
-       "d": "Analyses ECG, guides with voice prompts",
-       "say": "Two. A E D: it analyses the E C G and guides the user with voice prompts."
+       "t": "Sync button",
+       "x": 64.8,
+       "y": 64.7,
+       "d": "Switches between synchronised shock (cardioversion) and asynchronous shock (defibrillation). Lights blue when Sync is on.",
+       "say": "The Sync button switches between a synchronised shock, for cardioversion, and an asynchronous shock, for defibrillation. It lights blue when Sync is on.",
+       "audio": "audio/s06_h01.mp3"
       },
       {
-       "k": "3",
-       "t": "Manual",
-       "d": "Defibrillation and sync cardioversion",
-       "say": "Three. Manual: defibrillation and synchronised cardioversion."
+       "t": "Charge button (2)",
+       "x": 72.8,
+       "y": 72.0,
+       "d": "Charges to the selected energy. Used only in Manual mode; in AED mode the device charges by itself. Low tone while charging, high tone when ready.",
+       "say": "Step two, the yellow Charge button. It charges to the selected energy. It is used only in Manual mode. In A E D mode, the device charges by itself. You hear a low tone while charging, and a high tone when ready.",
+       "audio": "audio/s06_h02.mp3"
       },
       {
-       "k": "4",
-       "t": "Pacer",
-       "d": "Demand or fixed pacing",
-       "say": "Four. Pacer: demand or fixed pacing."
-      }
-     ]
-    },
-    {
-     "type": "list",
-     "head": "Therapy knob and buttons",
-     "items": [
-      {
-       "t": "Turn LEFT for AED",
-       "hl": "left",
-       "say": "To switch on, turn the Therapy knob to the mode you need. Turn left for A E D."
+       "t": "Shock button (3)",
+       "x": 72.6,
+       "y": 82.1,
+       "d": "Delivers the shock through pads or switchless internal paddles. Flashes when charged. In AED mode the user must press it: the device never shocks on its own.",
+       "say": "Step three, the orange Shock button. It delivers the shock through the pads, or switchless internal paddles. It flashes when the device is charged. In A E D mode the user must press it. The device never shocks on its own.",
+       "audio": "audio/s06_h03.mp3"
       },
       {
-       "t": "Turn RIGHT for Monitor, Manual energies (1-200 J), Pacer",
-       "hl": "right",
-       "say": "Turn right for Monitor, the Manual energies from one to two hundred joules, or Pacer."
+       "t": "Ready For Use (RFU) indicator",
+       "x": 72.8,
+       "y": 36.3,
+       "d": "Shows if the device is ready. Blinking hourglass = ready. Red X = a problem; solid red X with chirp = critical failure.",
+       "say": "The Ready For Use indicator shows if the device is ready. A blinking hourglass means ready. A red X means a problem. A solid red X with a chirp means a critical failure.",
+       "audio": "audio/s06_h04.mp3"
       },
       {
-       "t": "OFF: 10-second countdown before power-off",
-       "hl": "off",
-       "say": "At Off, the device counts down ten seconds before it powers off."
+       "t": "Power indicators",
+       "x": 66.8,
+       "y": 36.3,
+       "d": "AC power light: green whenever AC power is connected, even with the device off. Battery charging light: flashes while charging, solid green when full on AC.",
+       "say": "The power indicators. The A C power light is green whenever A C power is connected, even when the device is off. The battery light flashes while the battery charges, and is solid green when it is full on A C power.",
+       "audio": "audio/s06_h05.mp3"
       },
       {
-       "t": "Sync lights blue, Charge is yellow, Shock is orange",
-       "hl": "btns",
-       "say": "Next to the knob are three buttons. Sync, which lights blue when sync is on. Charge, which is yellow. And Shock, which is orange."
+       "t": "Display",
+       "x": 38.5,
+       "y": 49.4,
+       "d": "7 in colour screen, 800 x 480. Shows waves, vital signs, alarms and the labels for the soft keys.",
+       "say": "The display. A seven inch colour screen. It shows the waves, vital signs, alarms, and the labels for the soft keys.",
+       "audio": "audio/s06_h06.mp3"
       },
       {
-       "t": "Charge button: Manual mode only. AED mode charges by itself",
-       "hl": "charge",
-       "say": "Remember: the Charge button is only used in Manual mode. In A E D mode, the device charges by itself."
+       "t": "Soft keys (4)",
+       "x": 31.4,
+       "y": 71.3,
+       "d": "Each key does the function shown on the screen directly above it. The labels change with each mode.",
+       "say": "The four soft keys. Each key does the function shown on the screen directly above it. The labels change with each mode.",
+       "audio": "audio/s06_h07.mp3"
       },
       {
-       "t": "Smart Select knob = menu steering wheel: press to open, twist to scroll",
-       "hl": "smart",
-       "say": "The Smart Select knob is the steering wheel for menus. Press it to open the menu, and twist it to scroll."
+       "t": "Smart Select knob",
+       "x": 52.8,
+       "y": 76.6,
+       "d": "The menu steering wheel. Press: opens the Main Menu, or selects the highlighted item. Twist clockwise to scroll down or increase a value; counter-clockwise to scroll up or decrease.",
+       "say": "The Smart Select knob is the steering wheel for menus. Press it to open the main menu, or to select the highlighted item. Twist it clockwise to scroll down or increase a value, and counter clockwise to scroll up or decrease.",
+       "audio": "audio/s06_h08.mp3"
+      },
+      {
+       "t": "Alarms button",
+       "x": 21.5,
+       "y": 79.3,
+       "d": "Pauses all audible alarms for the set time. Press again to bring them back. In AED mode, pressing it turns alarms on.",
+       "say": "The Alarms button pauses all audible alarms for the set time. Press it again to bring them back. In A E D mode, pressing it turns alarms on.",
+       "audio": "audio/s06_h09.mp3"
+      },
+      {
+       "t": "Mark Event button",
+       "x": 28.4,
+       "y": 79.3,
+       "d": "Adds a time-stamped note to the Event Summary, for example when a drug is given.",
+       "say": "The Mark Event button adds a time stamped note to the Event Summary, for example when a drug is given.",
+       "audio": "audio/s06_h10.mp3"
+      },
+      {
+       "t": "Reports button",
+       "x": 35.2,
+       "y": 79.3,
+       "d": "Opens the Reports menu to print an Event Summary or a Trends report.",
+       "say": "The Reports button opens the Reports menu, to print an Event Summary or a Trends report.",
+       "audio": "audio/s06_h11.mp3"
+      },
+      {
+       "t": "Print button",
+       "x": 42.0,
+       "y": 79.3,
+       "d": "Starts a continuous printout of the ECG (real time or 10-second delay). Press again to stop.",
+       "say": "The Print button starts a continuous printout of the E C G, in real time or with a ten second delay. Press it again to stop.",
+       "audio": "audio/s06_h12.mp3"
+      },
+      {
+       "t": "Patient Category button",
+       "x": 13.0,
+       "y": 37.9,
+       "d": "Quick switch between Adult (≥ 25 kg or ≥ 8 years) and Infant/Child (< 25 kg or < 8 years).",
+       "say": "The Patient Category button quickly switches between Adult, twenty five kilos or more, or eight years or older, and Infant or Child.",
+       "audio": "audio/s06_h13.mp3"
+      },
+      {
+       "t": "Lead Select button",
+       "x": 13.0,
+       "y": 47.4,
+       "d": "Cycles through the available ECG leads in the first wave area.",
+       "say": "The Lead Select button cycles through the available E C G leads in the first wave area.",
+       "audio": "audio/s06_h14.mp3"
+      },
+      {
+       "t": "Therapy port",
+       "x": 85.0,
+       "y": 47.4,
+       "d": "Green port on the right side. Connects the therapy cable for multifunction pads, or the external or internal paddles. The printer is on the right side too.",
+       "say": "The green Therapy port, on the right side. It connects the therapy cable for multifunction pads, or the external or internal paddles. The printer is on the right side too.",
+       "audio": "audio/s06_h15.mp3"
+      },
+      {
+       "t": "External paddles",
+       "x": 52.0,
+       "y": 16.9,
+       "d": "Stored on top. Yellow button on the apex paddle charges remotely. Press both orange Shock buttons together to shock. Patient Contact Indicator: green = good contact.",
+       "say": "The external paddles are stored on top. The yellow button on the apex paddle charges the device remotely. To shock, press both orange buttons on the paddles together. The contact lights show green when contact with the patient is good.",
+       "audio": "audio/s06_h16.mp3"
       }
      ]
     }
    ],
    "captions": [
-    "The device has four clinical modes, and everything starts at one Therapy knob.",
-    "One. Monitor: E C G, blood pressure, S P O 2, C O 2, and trends.",
-    "Two. A E D: it analyses the E C G and guides the user with voice prompts.",
-    "Three. Manual: defibrillation and synchronised cardioversion.",
-    "Four. Pacer: demand or fixed pacing.",
-    "To switch on, turn the Therapy knob to the mode you need. Turn left for A E D.",
-    "Turn right for Monitor, the Manual energies from one to two hundred joules, or Pacer.",
-    "At Off, the device counts down ten seconds before it powers off.",
-    "Next to the knob are three buttons. Sync, which lights blue when sync is on. Charge, which is yellow. And Shock, which is orange.",
-    "Remember: the Charge button is only used in Manual mode. In A E D mode, the device charges by itself.",
-    "The Smart Select knob is the steering wheel for menus. Press it to open the menu, and twist it to scroll."
+    "Now explore the front panel yourself. Tap each numbered point on the device to see and hear what it does. Tap all seventeen points to unlock Next."
    ],
    "cues": [
-    0.6,
-    6.42,
-    13.84,
-    20.8,
-    26.29,
-    30.52,
-    36.89,
-    43.67,
-    49.26,
-    59.89,
-    68.3
+    0.6
    ],
-   "dur": 75.96,
+   "dur": 11.46,
    "audio": "audio/s06.mp3"
   },
   {

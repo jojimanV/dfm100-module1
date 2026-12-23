@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>DFM100 interactive module</title>
-<meta name="claude:search" content="Interactive narrated training module for the Philips Efficia DFM100 defibrillator. Learners type their work email, play each slide with a synced voice that highlights each point as it is spoken, press Next, and must answer short check questions correctly after each section, then get a completion code for the quiz. Teal and navy e-learning player with a drawn device front panel, like a SCORM course.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Interactive narrated training module for the Philips Efficia DFM100 defibrillator. Learners type their work email, play each slide with a synced voice that highlights each point as it is spoken, press Next, and must answer short check questions correctly after each section, then get a completion code for the quiz. Includes a tap-to-explore photo of the device front panel. Teal and navy e-learning player, like a SCORM course.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -78,9 +78,23 @@ tr.it.now td{background:var(--orgsoft)}tr.it.now td:first-child{box-shadow:inset
 tr.it.now{box-shadow:none;background:none}
 .rfu{display:inline-block;width:16px;text-align:center;margin-right:6px;font-weight:700}
 .rfu.hour{color:var(--teal)}.rfu.xb,.rfu.xs{color:var(--bad)}
-.dev{width:100%;max-width:520px;justify-self:center}
-.dev .hl{opacity:0;transition:opacity .3s}
-.dev .hl.on{opacity:1}
+.dev{width:100%;max-width:520px;height:auto;justify-self:center;border-radius:14px}
+.exp{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.exp{grid-template-columns:minmax(0,1fr)}}
+.pic{position:relative;background:#fff;border-radius:14px;padding:8px}
+.pic img{display:block;width:100%;height:auto}
+.hs{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:var(--org);color:#fff;font:700 14px Inter,sans-serif;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.35);animation:pulse 1.8s infinite}
+.hs.seen{background:var(--teal);animation:none}
+.hs.now{background:var(--navy);outline:3px solid var(--org);animation:none;z-index:2}
+@media(max-width:560px){.hs{width:22px;height:22px;font-size:11px;border-width:1.5px}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,115,26,.6)}50%{box-shadow:0 0 0 8px rgba(232,115,26,0)}}
+.info{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:12px}
+.info .cnt{color:var(--mut);font-size:14px}.info .cnt b{color:var(--teal);font-size:18px}
+.info #det b{font:600 22px Outfit,sans-serif;display:block}
+.info #det p{margin:6px 0 0;font-size:17px}
+.info .num{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 16px Outfit,sans-serif;margin-bottom:6px}
+.seenl{display:flex;flex-wrap:wrap;gap:6px}.seenl small{width:100%;color:var(--mut)}
+.seenl button{min-height:36px;border-radius:18px;border:1px solid var(--line);background:var(--tealsoft);padding:0 12px;font-size:14px}
 .cover{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;align-items:center}
 #bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0;position:sticky;bottom:0;background:var(--bg);z-index:2}
 #bar button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 14px;font-weight:600}
@@ -115,7 +129,7 @@ tr.it.now{box-shadow:none;background:none}
 .cta.sec2{background:var(--teal)}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 ol.next{margin:0;padding-left:22px;display:grid;gap:6px;font-size:17px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -139,32 +153,7 @@ ol.next{margin:0;padding-left:22px;display:grid;gap:6px;font-size:17px}
 </main>
 <audio id="au" preload="auto"></audio>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="device" viewBox="0 0 420 270">
-  <rect x="8" y="22" width="404" height="240" rx="26" fill="#2f3a40"/>
-  <rect x="8" y="14" width="404" height="236" rx="26" fill="#d9dfe2"/>
-  <rect x="20" y="26" width="380" height="212" rx="18" fill="#c3cbcf"/>
-  <rect x="34" y="40" width="226" height="150" rx="8" fill="#101a1f"/>
-  <polyline points="44,92 70,92 76,80 82,104 88,62 96,118 102,92 140,92 146,80 152,104 158,62 166,118 172,92 210,92 216,80 222,104 228,62 236,118 242,92 252,92" fill="none" stroke="#3fe08a" stroke-width="2.5"/>
-  <text x="44" y="150" fill="#3fe08a" font-family="Inter,sans-serif" font-size="26" font-weight="600">HR 72</text>
-  <text x="150" y="150" fill="#4fc3f7" font-family="Inter,sans-serif" font-size="18">SpO2 98</text>
-  <text x="44" y="178" fill="#ffd54f" font-family="Inter,sans-serif" font-size="14">150 J selected</text>
-  <circle cx="148" cy="218" r="13" fill="#5c676d"/><circle cx="148" cy="218" r="8" fill="#89949a"/>
-  <text x="166" y="223" fill="#3a464c" font-family="Inter,sans-serif" font-size="12">Smart Select</text>
-  <g transform="translate(378 44)"><rect x="-14" y="-12" width="28" height="24" rx="5" fill="#101a1f"/><path d="M-6 -7h12l-12 14h12z" fill="#3fe08a"/></g>
-  <text x="378" y="72" text-anchor="middle" fill="#3a464c" font-family="Inter,sans-serif" font-size="11">RFU</text>
-  <circle cx="316" cy="116" r="42" fill="#5c676d"/><circle cx="316" cy="116" r="32" fill="#89949a"/>
-  <rect x="312" y="86" width="8" height="28" rx="4" fill="#2f3a40"/>
-  <text x="316" y="66" text-anchor="middle" fill="#3a464c" font-family="Inter,sans-serif" font-size="12" font-weight="600">OFF</text>
-  <text x="268" y="121" text-anchor="end" fill="#0e7c86" font-family="Inter,sans-serif" font-size="13" font-weight="700">AED</text>
-  <text x="362" y="100" fill="#3a464c" font-family="Inter,sans-serif" font-size="11">Mon</text>
-  <text x="362" y="120" fill="#3a464c" font-family="Inter,sans-serif" font-size="11">1-200 J</text>
-  <text x="362" y="140" fill="#3a464c" font-family="Inter,sans-serif" font-size="11">Pacer</text>
-  <circle cx="290" cy="206" r="15" fill="#2f7fd6"/><text x="290" y="234" text-anchor="middle" fill="#3a464c" font-family="Inter,sans-serif" font-size="11">Sync</text>
-  <circle cx="330" cy="206" r="15" fill="#f2c230"/><text x="330" y="234" text-anchor="middle" fill="#3a464c" font-family="Inter,sans-serif" font-size="11">Charge</text>
-  <circle cx="370" cy="206" r="15" fill="#e8731a"/><text x="370" y="234" text-anchor="middle" fill="#3a464c" font-family="Inter,sans-serif" font-size="11">Shock</text>
- </symbol>
-</svg>
+<audio id="au2" preload="auto"></audio>
 
 <script src="module.js"></script>
 <script>
@@ -189,16 +178,37 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catc
 
 let cur = -1, cue = -1, far = -1, qi = 0, started = false;
 
-const knobHL = {left: ['k-left'], right: ['k-right'], off: ['k-off'], btns: ['b-sync', 'b-charge', 'b-shock'], charge: ['b-charge'], smart: ['smart']};
-const devSVG = withHL => `<svg class="dev" viewBox="0 0 420 270" role="img" aria-label="Drawing of the device front panel: screen, Therapy knob, Sync, Charge and Shock buttons">
-  <use href="#device"/>${withHL ? `
-  <circle id="k-off" class="hl" cx="316" cy="62" r="17" fill="none" stroke="#e8731a" stroke-width="4"/>
-  <ellipse id="k-left" class="hl" cx="252" cy="116" rx="26" ry="16" fill="none" stroke="#e8731a" stroke-width="4"/>
-  <rect id="k-right" class="hl" x="356" y="86" width="50" height="62" rx="10" fill="none" stroke="#e8731a" stroke-width="4"/>
-  <circle id="b-sync" class="hl" cx="290" cy="206" r="20" fill="none" stroke="#e8731a" stroke-width="4"/>
-  <circle id="b-charge" class="hl" cx="330" cy="206" r="20" fill="none" stroke="#e8731a" stroke-width="4"/>
-  <circle id="b-shock" class="hl" cx="370" cy="206" r="20" fill="none" stroke="#e8731a" stroke-width="4"/>
-  <circle id="smart" class="hl" cx="148" cy="218" r="19" fill="none" stroke="#e8731a" stroke-width="4"/>` : ''}</svg>`;
+const photo = `<img class="dev" src="img/dfm100-photo.jpg" alt="Philips Efficia DFM100 defibrillator, front view" width="600" height="480">`;
+
+function exploreHTML(s) {
+  const hs = s.blocks[0].items, done = (st.exp || {})[M.slides.indexOf(s)] || [];
+  return `<div class="exp">
+    <div class="pic"><img src="img/front-panel.jpg" alt="Front panel of the Philips Efficia DFM100 (from the Instructions for Use, Figure 1)" width="1400" height="1121">
+      ${hs.map((h, k) => `<button class="hs${done.includes(k) ? ' seen' : ''}" data-h="${k}" style="left:${+h.x}%;top:${+h.y}%" aria-label="${k + 1}: ${esc(h.t)}">${k + 1}</button>`).join('')}</div>
+    <div class="info" id="info"><div class="cnt" id="cnt"></div><div id="det"><b>Tap a number on the device</b><p>Each number is a control or part. Tap it to see and hear what it does.</p></div>
+      <div class="seenl" id="seenl"></div></div></div>`;
+}
+function drawExplore() {
+  const i = steps[cur].i, hs = M.slides[i].blocks[0].items, done = (st.exp || {})[i] || [];
+  $('#cnt').innerHTML = `<b>${done.length}</b> of ${hs.length} parts explored${done.length === hs.length ? ' · Next is unlocked' : ''}`;
+  $('#seenl').innerHTML = done.length ? `<small>Explored (tap to open again):</small>` + done.slice().sort((a, b) => a - b).map(k => `<button data-h="${k}">${k + 1}. ${esc(hs[k].t)}</button>`).join('') : '';
+}
+function openHotspot(k) {
+  const i = steps[cur].i, h = M.slides[i].blocks[0].items[k];
+  st.exp = st.exp || {}; const d = st.exp[i] = st.exp[i] || [];
+  if (!d.includes(k)) d.push(k);
+  if (d.length === M.slides[i].blocks[0].items.length) st.heard[i] = true;
+  save();
+  au.pause();
+  stage.querySelectorAll('.it').forEach(el => el.classList.remove('now', 'up'));
+  stage.querySelectorAll('.hs').forEach(b => { b.classList.toggle('now', +b.dataset.h === k); if (d.includes(+b.dataset.h)) b.classList.add('seen'); });
+  $('#det').innerHTML = `<div class="num">${k + 1}</div><b>${esc(h.t)}</b><p>${esc(h.d)}</p>`;
+  $('#cap').textContent = '';
+  drawExplore(); lockNext();
+  const a2 = $('#au2'); a2.src = h.audio; a2.playbackRate = st.rate;
+  const p = a2.play(); if (p && p.catch) p.catch(() => {});
+  if (matchMedia('(max-width: 760px)').matches) $('#info').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+}
 
 function blockHTML(b, n) {
   // n = running cue index (title is cue 0)
@@ -223,8 +233,8 @@ function slideHTML(s) {
   let n = 1;
   const parts = s.blocks.map(b => { const h = blockHTML(b, n); n += b.items.length; return {b, h}; });
   let body;
-  if (s.layout === 'cover') body = `<div class="cover"><div style="display:grid;gap:14px">${parts.map(p => p.h).join('')}</div>${devSVG(false)}</div>`;
-  else if (s.layout === 'knob') body = `${parts[0].h}<div class="cols">${devSVG(true)}${parts[1].h}</div>`;
+  if (s.layout === 'cover') body = `<div class="cover"><div style="display:grid;gap:14px">${parts.map(p => p.h).join('')}</div>${photo}</div>`;
+  else if (s.layout === 'explore') body = exploreHTML(s);
   else {
     // pair up adjacent short blocks side by side; notes and tables full width
     const out = []; let row = [];
@@ -255,10 +265,6 @@ function setCue(c) {
     el.classList.toggle('up', k > far && !st.heard[steps[cur].i]);
     el.classList.toggle('click', k <= far || !!st.heard[steps[cur].i]);
   });
-  // device highlights
-  const items = s.blocks.flatMap(b => b.items);
-  const hl = c > 0 ? items[c - 1]?.hl : null;
-  stage.querySelectorAll('.dev .hl').forEach(el => el.classList.toggle('on', !!hl && knobHL[hl].includes(el.id)));
   $('#cap').textContent = c >= 0 ? s.captions[c] : '';
   const el = stage.querySelector(`.it[data-c="${c}"]`);
   if (el && c > 0) el.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
@@ -267,7 +273,7 @@ function setCue(c) {
 function lockNext() {
   const step = steps[cur];
   let ok = true, msg = '';
-  if (step.t === 'slide' && !st.heard[step.i]) { ok = false; msg = 'Next unlocks when the narration ends.'; }
+  if (step.t === 'slide' && !st.heard[step.i]) { ok = false; msg = M.slides[step.i].layout === 'explore' ? 'Tap every number on the device to unlock Next.' : 'Next unlocks when the narration ends.'; }
   if (step.t === 'check') { ok = !!(st.passed || {})[step.sec]; msg = ok ? '' : 'Answer every question correctly to continue.'; }
   if (step.t === 'done') ok = false;
   $('#nx').disabled = !ok;
@@ -281,7 +287,7 @@ function showPlayer(on) {
 }
 
 function go(i, play) {
-  au.pause();
+  au.pause(); $('#au2').pause();
   cur = Math.max(0, Math.min(steps.length - 1, i));
   st.at = cur; st.max = Math.max(st.max, cur); save();
   cue = -1; far = -1;
@@ -295,6 +301,7 @@ function go(i, play) {
     loadAudio(step.i).then(u => { if (cur !== my) return; au.src = u; au.playbackRate = st.rate; if (play) playAudio(); });
     const nx = steps[cur + 1]; if (nx && nx.t === 'slide') loadAudio(nx.i);
     if (st.heard[step.i]) far = 999;
+    if (s.layout === 'explore') drawExplore();
     setCue(-1);
     stage.querySelectorAll('.it').forEach(el => el.classList.toggle('up', !st.heard[step.i]));
     $('#prog i').style.width = '0';
@@ -397,7 +404,7 @@ function drawStart() {
     <input id="em" type="email" autocomplete="email" placeholder="name@umedichealthcare.com" value="${esc(st.email || '')}">
     <div id="emerr" class="fb bad" style="min-height:0"></div>
     <div class="row"><button class="cta" id="go">${resume ? 'Continue where you left off ▶' : 'Start module ▶'}</button>${resume ? '<button class="cta sec2" id="fresh">Start from the beginning</button>' : ''}</div>
-  </div>${devSVG(false)}</div>`;
+  </div>${photo}</div>`;
   $('#nx').disabled = true; $('#bk').disabled = true; $('#hint').textContent = '';
   const begin = at => {
     const v = $('#em').value.trim().toLowerCase();
@@ -420,7 +427,7 @@ au.addEventListener('timeupdate', () => {
 });
 au.addEventListener('ended', () => {
   const step = steps[cur]; if (step.t !== 'slide') return;
-  st.heard[step.i] = true; save();
+  if (M.slides[step.i].layout !== 'explore') { st.heard[step.i] = true; save(); }
   $('#prog i').style.width = '100%';
   setCue(-1); far = 999;
   stage.querySelectorAll('.it').forEach(el => { el.classList.remove('up', 'now'); el.classList.add('click'); });
@@ -444,6 +451,7 @@ $('#cc').onclick = () => { st.cap = !st.cap; save(); capSet(); };
 capSet();
 // click a point already heard to replay from there
 stage.addEventListener('click', e => {
+  const hb = e.target.closest('[data-h]'); if (hb) { openHotspot(+hb.dataset.h); return; }
   const el = e.target.closest('.it.click'); if (!el || steps[cur]?.t !== 'slide') return;
   const s = M.slides[steps[cur].i]; au.currentTime = s.cues[+el.dataset.c] || 0; playAudio();
 });
